@@ -697,7 +697,7 @@ body[data-pg]:not([data-pg="1"]) .rest-ruler{display:none}
 </nav>
 <script>
 <!-- VERSIONING RULE: on every HTML update, advance the build suffix alphabetically A–Z, then AA, AB, AC… like a vehicle registration; record the local modification date and time here. -->
-window.APP_VERSION='02-dic-2026 18:55 · X · 11.3.0';
+window.APP_VERSION='03-dic-2026 06:58 · Y · 11.3.1';
 (function(){
   var n=0;
   function box(msg){
@@ -1632,6 +1632,8 @@ function saveShiftData(){
   const s=dateFromKey(key,start),e=dateFromKey(key,end);
   if(e<s)e.setDate(e.getDate()+1);
   const prev=state.workedLogs[key];
+  /* v11.3.1: sin jornada previa y con inicio = fin (0 min) NO se crea jornada; el día queda como descanso y solo se guardan kilómetros, litros, AdBlue, conducción y notas. Solo el reloj o unas horas escritas a mano crean jornada. */
+  if(!prev&&e.getTime()===s.getTime()){afterChange();forceCloseModal();return}
   if(prev&&prev.active){
     prev.nightRate=rate;
     const now=new Date();
